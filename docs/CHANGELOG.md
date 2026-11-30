@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- [改进] 已发布个股报告和 Slack 摘要支持按股票代码和原始报告编号打开投资组合工作区。
+
 - [改进] Published reports retain an exact run link, timestamp, rating or market-signal changes, quote evidence, and optional dated terminal chart links. Dashboard and brief totals follow individual ratings.
 
 - [改进] Slack 个股决策和大盘复盘改为原生摘要卡片，区分减仓和卖出，支持可选的报告历史链接和无障碍纯文本摘要。

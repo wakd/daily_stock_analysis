@@ -15,7 +15,8 @@ def recent(limit: int = Query(30, ge=1, le=100)):
 
 @router.get("/{run_id}")
 def report(run_id: str):
-    data = read_report(run_id, get_config().terminal_chart_url)
+    config = get_config()
+    data = read_report(run_id, config.terminal_chart_url, config.equinode_portal_url)
     if data is None:
         raise HTTPException(status_code=404, detail="Report not found.")
     return data

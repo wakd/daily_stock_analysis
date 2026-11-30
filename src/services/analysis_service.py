@@ -239,6 +239,7 @@ class AnalysisService:
         # 构建报告结构
         report = {
             "meta": {
+                "id": getattr(result, "saved_history_id", None),
                 "query_id": query_id,
                 "trace_id": trace_id,
                 "stock_code": result.code,

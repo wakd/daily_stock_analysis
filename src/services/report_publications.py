@@ -299,7 +299,14 @@ def _historical(record_id):
             "previous_id": None, "changes": [], "signals": {}, "historical": True}
 
 
-def read_report(run_id, charts_url):
+def portal_links(record, base):
+    """Open the report's dated equity trail in the configured portfolio workspace."""
+    if not base or record.get("kind") == "market":
+        return {}
+    return {ticker: url + "#report" for ticker, url in chart_links(record, base).items()}
+
+
+def read_report(run_id, charts_url, portal_url=None):
     if re.fullmatch(r"history-[1-9][0-9]{0,16}", run_id):
         data = _historical(int(run_id.split("-")[1]))
     elif re.fullmatch(r"[0-9a-f]{32}", run_id):
@@ -309,5 +316,5 @@ def read_report(run_id, charts_url):
 
     if data is None:
         return None
-    return {**data, "charts": chart_links(data, charts_url),
+    return {**data, "charts": chart_links(data, charts_url), "portals": portal_links(data, portal_url),
             "evidence": quote_evidence(data["stocks"], data["generated_at"])}

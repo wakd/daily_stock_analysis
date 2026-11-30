@@ -975,6 +975,7 @@ class StockAnalysisPipeline:
                         ),
                     )
                     if valid_saved_history_id:
+                        result.saved_history_id = saved_history_id
                         self._extract_decision_signal_after_history_save(
                             result=result,
                             query_id=query_id,
@@ -1897,6 +1898,7 @@ class StockAnalysisPipeline:
                         ),
                     )
                     if valid_saved_history_id:
+                        result.saved_history_id = saved_history_id
                         self._persist_skill_opinion_samples_after_history_save(
                             runtime_facts=getattr(agent_result, "runtime_facts", None),
                             analysis_history_id=saved_history_id,

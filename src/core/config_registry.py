@@ -2475,6 +2475,13 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
         "validation": {},
         "display_order": 39,
     },
+    "EQUINODE_PORTAL_URL": {
+        "title": "Equi-Node portal URL",
+        "description": "Open a published equity report in its portfolio workspace.",
+        "category": "notification", "data_type": "string", "ui_control": "text",
+        "is_sensitive": False, "is_required": False, "is_editable": True,
+        "default_value": None, "options": [], "validation": {}, "display_order": 40,
+    },
     "TERMINAL_CHART_URL": {
         "title": "Terminal charts URL",
         "description": "Optional PM terminal URL for charts linked to a specific report, symbol and date.",
@@ -5040,6 +5047,11 @@ _FIELD_HELP_METADATA: Dict[str, Dict[str, Any]] = {
         "examples": ["TERMINAL_CHART_URL=https://pmtool.example.com/terminal/"],
         "docs": _DOC_FULL_GUIDE_NOTIFICATION,
         "warning_codes": [],
+    },
+    "EQUINODE_PORTAL_URL": {
+        "help_key": "settings.notification.chat_bots",
+        "examples": ["EQUINODE_PORTAL_URL=https://portfolio.example.com/portal/"],
+        "docs": _DOC_FULL_GUIDE_NOTIFICATION, "warning_codes": [],
     },
     "SLACK_WEBHOOK_URL": {
         "help_key": "settings.notification.chat_bots",

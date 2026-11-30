@@ -61,8 +61,15 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn("dsa-report-run", record["markdown"])
         args = parse_qs(urlsplit(record["charts"]["NVDA"]).query)
         self.assertEqual(args, {"symbol": ["NVDA"], "report": [new_id], "as_of": ["2026-11-25"]})
+        portal = "https://portfolio.example.org/portal/"
         payload = build_slack_payloads(second, reports_url="https://example.org/",
-                                       terminal_url="https://example.org/terminal/", publications={new_id: record})[0]
+                                       terminal_url="https://example.org/terminal/", publications={new_id: record},
+                                       portal_url=portal)[0]
+        report_url = runs.read_report(new_id, "", portal)["portals"]["NVDA"]
+        self.assertEqual(parse_qs(urlsplit(report_url).query), args)
+        self.assertEqual(urlsplit(report_url).fragment, "report")
+        self.assertIn(report_url, payload["text"])
+        self.assertIn("Portfolio workspace · NVDA", json.dumps(payload["blocks"], ensure_ascii=False))
         self.assertIn("Open this report: https://example.org/?report=" + new_id, payload["text"])
         self.assertIn("test feed", payload["text"])
         self.assertIn("31 → Reduce 35", payload["text"])

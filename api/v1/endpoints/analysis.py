@@ -1519,6 +1519,7 @@ def _build_analysis_report(
             )
 
     meta = ReportMeta(
+        id=meta_data.get("id"),
         query_id=meta_data.get("query_id", query_id),
         stock_code=display_stock_code,
         stock_name=localized_stock_name,

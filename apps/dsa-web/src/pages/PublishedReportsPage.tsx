@@ -17,6 +17,7 @@ interface Report extends Run {
   changes: string[];
   signals: Record<string, number>;
   charts: Record<string, string>;
+  portals?: Record<string, string>;
   stocks: Record<string, {rating: string; score: number; chart_date?: string}>;
   evidence: {
     symbol: string;
@@ -71,6 +72,11 @@ export default function PublishedReportsPage({ id }: { id: string | null }) {
             <p className="mt-1 text-sm text-secondary-text">{label('Published', '发布时间')} <time dateTime={report.generated_at ?? undefined}>{time(report.generated_at)}</time>
               {' · '}{label('Report date', '报告日期')} {report.as_of ?? '—'}</p>
           </header>
+          {!!Object.keys(report.portals ?? {}).length && <nav aria-label={label('Portfolio workspace', '投资组合工作区')} className="flex flex-wrap gap-4">
+            {Object.entries(report.portals ?? {}).map(([symbol, url]) => <a key={symbol} href={url} className="text-sm text-primary underline">
+              {label('Open portfolio workspace', '打开投资组合工作区')} · {symbol} →
+            </a>)}
+          </nav>}
           {report.previous_id && <section>
             <h2 className="font-semibold">{label('Since the previous report with matching coverage', '与覆盖相同标的的上次报告比较')}</h2>
             <p>{report.changes.length ? report.changes.join(' · ') :

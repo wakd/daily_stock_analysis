@@ -21,7 +21,7 @@ from src.formatters import format_slack_mrkdwn, strip_hidden_markdown_metadata
 from src.notification_sender.slack_market_digest import build_market_digest
 from src.notification_sender.slack_stock_digest import build_stock_digest
 from src.notification_sender.slack_blocks import context
-from src.services.report_publications import RUN_MARKER, chart_links, link, publication, quote_evidence
+from src.services.report_publications import RUN_MARKER, chart_links, link, portal_links, publication, quote_evidence
 
 logger = logging.getLogger(__name__)
 
@@ -95,7 +95,7 @@ def _report_payload(digests: list, reports_url: str, language: Optional[str]) ->
     return {"text": "\n\n".join(fallbacks), "blocks": blocks}
 
 
-def _published_digest(digest, record, reports_url, terminal_url):
+def _published_digest(digest, record, reports_url, terminal_url, portal_url=None):
     fallback, blocks = digest
     language = record.get('language')
     words = {
@@ -148,11 +148,22 @@ def _published_digest(digest, record, reports_url, terminal_url):
         blocks.append({'type': 'context', 'elements': [{'type': 'mrkdwn', 'verbatim': True, 'text': native}]})
         if exact:
             fallback += f"\n{open_label}: {exact}"
+    trails = portal_links(record, _history_url(portal_url))
+    if trails:
+        label = {'zh': '投资组合工作区', 'ko': '포트폴리오 포털'}.get(language, 'Portfolio workspace')
+        elements = []
+        for ticker, url in list(trails.items())[:8]:
+            text = f"<{html.escape(url, quote=False)}|{label} · {html.escape(ticker)}>"
+            if len(text) <= 2000:
+                elements.append({'type': 'mrkdwn', 'verbatim': True, 'text': text})
+                fallback += f"\n{label} · {ticker}: {url}"
+        if elements:
+            blocks.append({'type': 'context', 'elements': elements})
     return fallback, blocks
 
 
 def build_slack_payloads(content: str, *, reports_url: str = "", language: Optional[str] = None,
-                         publications: Optional[dict] = None, terminal_url: str = "") -> list[dict]:
+                         publications: Optional[dict] = None, terminal_url: str = "", portal_url: str = "") -> list[dict]:
     """Build complete text notifications without contacting Slack."""
     clean = content.replace("\r\n", "\n").strip()
     if not clean:
@@ -181,7 +192,7 @@ def build_slack_payloads(content: str, *, reports_url: str = "", language: Optio
             excerpt = strip_hidden_markdown_metadata(text).strip()[:950]
             digest = (excerpt, [header(record['title']), section(excerpt or record['title'])])
         if digest and record:
-            digest = _published_digest(digest, record, history, terminal_url)
+            digest = _published_digest(digest, record, history, terminal_url, portal_url)
         digests.append(digest)
         resolved.append(bool(record))
     if all(digests):
@@ -231,6 +242,7 @@ class SlackSender:
         self._webhook_verify_ssl = getattr(config, 'webhook_verify_ssl', True)
         self._slack_reports_url = getattr(config, 'slack_reports_url', None)
         self._terminal_url = getattr(config, 'terminal_chart_url', None)
+        self._portal_url = getattr(config, 'equinode_portal_url', None)
         self._slack_report_language = getattr(config, 'report_language', None)
 
     @property
@@ -266,7 +278,7 @@ class SlackSender:
                 logger.warning("Published report lookup failed; using standard Slack report", exc_info=True)
         payloads = build_slack_payloads(
             content, reports_url=self._slack_reports_url, language=self._slack_report_language,
-            publications=records, terminal_url=self._terminal_url,
+            publications=records, terminal_url=self._terminal_url, portal_url=self._portal_url,
         )
         if not payloads:
             logger.warning("Slack 消息内容为空，跳过推送")

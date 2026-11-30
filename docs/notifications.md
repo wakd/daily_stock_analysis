@@ -100,6 +100,7 @@ Slack 文本通知使用原生 Block Kit 摘要。个股决策按逐股建议统
 | `SLACK_CHANNEL_ID` | minimal | slack | Secret | - |
 | `SLACK_REPORTS_URL` | advanced | slack | Variable | - |
 | `TERMINAL_CHART_URL` | advanced | slack | Variable | - |
+| `EQUINODE_PORTAL_URL` | advanced | slack | 个股报告与 Slack 卡片的投资组合工作区地址（可选） | - |
 | `NOTIFICATION_REPORT_CHANNELS` | advanced | routing | Variable or Secret | - |
 | `NOTIFICATION_ALERT_CHANNELS` | advanced | routing | Variable or Secret | - |
 | `NOTIFICATION_SYSTEM_ERROR_CHANNELS` | advanced | routing | Variable or Secret | - |
