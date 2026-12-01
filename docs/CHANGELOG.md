@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- [改进] 已配置投资组合工作区和终端的站点可通过桌面和移动端的工作区菜单在五个工具页面间切换。
 - [改进] 已发布个股报告和 Slack 摘要支持按股票代码和原始报告编号打开投资组合工作区。
 
 - [改进] Published reports retain an exact run link, timestamp, rating or market-signal changes, quote evidence, and optional dated terminal chart links. Dashboard and brief totals follow individual ratings.

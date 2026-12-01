@@ -1209,6 +1209,8 @@ Without this public key, inbound Discord webhook requests are rejected.
 
 Decision dashboard messages group stocks by the reported action and show each ticker’s score. Market recaps show the signal, benchmark moves and key risks. Set `SLACK_REPORTS_URL` to the public analysis app. New publications open the exact archived run at `/?report=ID`, with a publication timestamp and changes from the preceding report with the same ticker set or market coverage, format and language. Set `TERMINAL_CHART_URL` to the PM terminal (for example `https://pmtool.example.com/terminal/`) for ticker and report-date chart links. The dashboard links to published runs and older individual reports. Quote age uses provider observation time at publication; missing times are shown explicitly. Set `EQUINODE_PORTAL_URL` to the HTTPS portal entry (for example `https://portfolio.example.com/portal/`) to include equity report trails in Slack and in the archive. Each workspace link retains the original ticker, report ID and chart cutoff.
 
+Sites with both HTTPS URLs configured also show a Workspace menu on the analysis dashboard and published reports. It opens the portal, analysis, terminal, PM Monitor or PortfolioIQ in the current tab.
+
 Slack supports two push methods. When both are configured, Bot API takes priority to ensure text and images land in the same channel:
 
 **Method 1: Bot API (Recommended, supports image upload)**

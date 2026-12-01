@@ -43,6 +43,20 @@ class PublicationTests(unittest.TestCase):
         self.patcher.start()
         self.addCleanup(self.patcher.stop)
 
+    def test_workspace_navigation_only_with_configured_https_destinations(self):
+        from api.v1.endpoints.publications import workspaces
+        config = SimpleNamespace(terminal_chart_url="https://pm.example.org/terminal/", equinode_portal_url=None)
+        with patch("api.v1.endpoints.publications.get_config", return_value=config):
+            self.assertEqual(workspaces()["links"], {})
+            config.equinode_portal_url = "https://portfolio.example.org/portal/"
+            self.assertEqual(workspaces()["links"], {
+                "portal": config.equinode_portal_url, "analysis": "/", "terminal": config.terminal_chart_url,
+                "monitor": "https://pm.example.org/#watch", "portfolio": "https://portfolio.example.org/",
+            })
+            for value in ("https://user@example.org/", "javascript:alert(1)", "http://example.org/"):
+                config.equinode_portal_url = value
+                self.assertEqual(workspaces()["links"], {})
+
     def test_end_to_end_snapshots_links_and_quote_time(self):
         first = runs.publish_stocks(dashboard(31), [stock("one", 31)], "en", "simple")
         old_id = runs.RUN_MARKER.search(first)[1]

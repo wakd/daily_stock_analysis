@@ -9,6 +9,8 @@ import { cn } from '../../utils/cn';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { UiLanguageToggle } from '../i18n/UiLanguageToggle';
 import { useUiLanguage } from '../../contexts/UiLanguageContext';
+import apiClient from '../../api';
+import { WorkspaceSelect, type WorkspaceLinks } from './WorkspaceSelect';
 
 type ShellProps = {
   children?: React.ReactNode;
@@ -16,8 +18,17 @@ type ShellProps = {
 
 export const Shell: React.FC<ShellProps> = ({ children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [workspaces, setWorkspaces] = useState<WorkspaceLinks>({});
   const collapsed = false;
   const { t } = useUiLanguage();
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void apiClient.get<{ links: WorkspaceLinks }>('/api/v1/publications/workspaces', { signal: controller.signal })
+      .then(({ data }) => { if (!controller.signal.aborted && data?.links) setWorkspaces(data.links); })
+      .catch(() => { /* The switcher is optional on standalone installations. */ });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) {
@@ -50,6 +61,7 @@ export const Shell: React.FC<ShellProps> = ({ children }) => {
         <div className="pointer-events-auto ml-auto flex items-center gap-2">
           <DesktopUpdateIndicator />
           <div className="flex items-center gap-2 lg:hidden">
+            <WorkspaceSelect links={workspaces} className="max-w-[7.5rem]" />
             <UiLanguageToggle />
             <ThemeToggle />
           </div>
@@ -65,6 +77,7 @@ export const Shell: React.FC<ShellProps> = ({ children }) => {
           )}
           aria-label={t('layout.desktopSidebar')}
         >
+          <WorkspaceSelect links={workspaces} className="mb-2 w-full shrink-0" />
           <SidebarNav collapsed={collapsed} variant="rail" onNavigate={() => setMobileOpen(false)} />
         </aside>
 
