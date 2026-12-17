@@ -96,22 +96,22 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
   const progress = (animatedScore / 100) * arcLength;
 
   // Sentiment colors - dynamically computed based on score thresholds.
-  // Light theme uses a restrained glow; dark theme keeps the stronger terminal-style glow.
+  // Match dark labels and arcs to the same colours used in the report.
   const sentimentConfig = {
     greed: {
-      color: '#00d4ff',       // Cyan
+      color: 'var(--sentiment-greed)',
       glowFilter: 'rgba(0, 212, 255, 0.66)',
       lightColor: '#22d3ee',  // Lighter cyan
       lightEndColor: '#0891b2', // Darker cyan
     },
     neutral: {
-      color: '#a855f7',       // Purple
+      color: 'var(--sentiment-neutral)',
       glowFilter: 'rgba(168, 85, 247, 0.66)',
       lightColor: '#c084fc',  // Lighter purple
       lightEndColor: '#9333ea', // Darker purple
     },
     fear: {
-      color: '#ff4466',       // Red
+      color: 'var(--sentiment-fear)',
       glowFilter: 'rgba(255, 68, 102, 0.66)',
       lightColor: '#fb7185',  // Lighter rose
       lightEndColor: '#e11d48', // Darker rose
@@ -130,11 +130,10 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
   const uniqueId = `${sentimentKey}-${score}-${animatedScore.toFixed(0)}`;
   const gaugeTheme: GaugeVisualStyle = isDark
     ? {
-        svgFilter: `drop-shadow(0 0 12px ${colors.glowFilter})`,
-        glowBlur: 4,
-        glowOpacity: 0.3,
-        glowStrokeExtra: gap,
-        valueTextShadow: `0 0 30px ${colors.glowFilter}`,
+        svgFilter: 'none',
+        glowBlur: 2,
+        glowOpacity: 0.12,
+        glowStrokeExtra: 2,
       }
     : {
         svgFilter: `drop-shadow(0 0 8px ${colors.glowFilter.replace('0.66', '0.28')})`,
@@ -164,7 +163,7 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
             <linearGradient id={`gauge-gradient-${uniqueId}`} x1="0%" y1="0%" x2="100%" y2="100%">
               {isDark ? (
                 <>
-                  <stop offset="0%" stopColor={colors.color} stopOpacity="0.6" />
+                  <stop offset="0%" stopColor={colors.color} stopOpacity="0.85" />
                   <stop offset="100%" stopColor={colors.color} stopOpacity="1" />
                 </>
               ) : (
@@ -190,7 +189,7 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
             cy={width / 2}
             r={radius}
             fill="none"
-            stroke="rgba(255, 255, 255, 0.05)"
+            stroke={isDark ? 'hsl(var(--border))' : 'rgba(255, 255, 255, 0.05)'}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={`${arcLength} ${circumference}`}

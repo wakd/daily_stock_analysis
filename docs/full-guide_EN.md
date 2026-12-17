@@ -1211,6 +1211,8 @@ Decision dashboard messages group stocks by the reported action and show each ti
 
 Sites with both HTTPS URLs configured also show a Workspace menu on the analysis dashboard and published reports. It opens the portal, analysis, terminal, PM Monitor or PortfolioIQ in the current tab.
 
+In dark mode, the evidence table uses green for available data, amber for fallback, partial or estimated data, and red for stale, missing or failed data. Each cell retains its status text. The colours describe data quality independently of the stock rating.
+
 Slack supports two push methods. When both are configured, Bot API takes priority to ensure text and images land in the same channel:
 
 **Method 1: Bot API (Recommended, supports image upload)**

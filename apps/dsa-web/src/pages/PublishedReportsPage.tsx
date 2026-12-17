@@ -85,7 +85,7 @@ export default function PublishedReportsPage({ id }: { id: string | null }) {
             <Link to={destination(report.previous_id)} className="text-sm text-primary">{label('Read previous report', '阅读上次报告')}</Link>
           </section>}
           {report.evidence.length > 0 && <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="publication-evidence w-full text-left text-sm tabular-nums">
               <caption className="mb-2 text-left font-semibold">{label('Ratings and quote evidence at publication', '发布时的评级和行情数据')}</caption>
               <thead className="text-secondary-text"><tr>{[
                 label('Ticker', '代码'), label('Rating', '评级'), label('Quote status', '行情状态'), label('Provider', '数据源'),
@@ -94,9 +94,9 @@ export default function PublishedReportsPage({ id }: { id: string | null }) {
               <tbody>{report.evidence.map(e => <tr key={e.symbol} className="border-t border-border">
                 <td className="px-2 py-2">{report.charts[e.symbol] ? <a className="text-primary underline" title={report.stocks[e.symbol]?.chart_date} href={report.charts[e.symbol]}>{e.symbol}</a> : e.symbol}</td>
                 <td className="px-2">{report.stocks[e.symbol]?.rating} {report.stocks[e.symbol]?.score}</td>
-                <td className="px-2">{e.status || '—'}</td><td className="px-2">{e.source || '—'}</td>
+                <td className="px-2" data-status={e.status}>{e.status || '—'}</td><td className="px-2">{e.source || '—'}</td>
                 <td className="px-2">{e.provider_time || '—'} {e.age_minutes !== null && `(${e.age_minutes} min)`}</td>
-                <td className="px-2">{e.technical || '—'}</td>
+                <td className="px-2" data-status={e.technical}>{e.technical || '—'}</td>
               </tr>)}</tbody>
             </table>
           </div>}
